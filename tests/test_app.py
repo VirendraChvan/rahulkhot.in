@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 
 from app.core.config import Settings
 from app.main import create_app
+from main import app as root_asgi_app
 
 
 class ComingSoonAppTests(unittest.TestCase):
@@ -131,6 +132,12 @@ class ComingSoonAppTests(unittest.TestCase):
             self.assertEqual(loaded.site_url, "https://rahulkhot.in")
             self.assertIsNone(loaded.contact_email)
             self.assertFalse(loaded.allow_indexing)
+
+    def test_root_main_module_exports_working_asgi_app(self) -> None:
+        client = TestClient(root_asgi_app)
+        response = client.get("/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["status"], "ok")
 
 
 if __name__ == "__main__":
