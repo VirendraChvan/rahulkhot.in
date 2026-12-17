@@ -1,0 +1,39 @@
+<header class="site-header reveal reveal-delay-1">
+  <div class="container site-header__inner">
+    <a class="brand-mark" href="/" aria-label="{{ site.name }} — Home">
+      <svg
+        class="brand-mark__emblem"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <rect
+          x="1"
+          y="1"
+          width="22"
+          height="22"
+          rx="2"
+          stroke="currentColor"
+          stroke-width="1.35"
+        />
+        <path
+          d="M7 16.5V7.5H10.75C12.15 7.5 13 8.28 13 9.5C13 10.65 12.22 11.42 10.95 11.55L13.35 16.5M7 11.6H10.6"
+          stroke="currentColor"
+          stroke-width="1.35"
+          stroke-linecap="square"
+          stroke-linejoin="miter"
+        />
+        <circle cx="16.75" cy="15.75" r="1.15" fill="currentColor" />
+      </svg>
+      <span class="brand-mark__domain">{{ site.domain }}</span>
+    </a>
+
+    <div class="site-status" aria-label="Site development status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="site-status__text">In Development</span>
+    </div>
+  </div>
+</header>

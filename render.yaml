@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: rahulkhot-in
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SITE_DOMAIN
+        value: rahulkhot.in
+      - key: SITE_URL
+        value: https://rahulkhot.in
+      - key: ALLOW_INDEXING
+        value: "true"
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: GITHUB_URL
+        sync: false
+      - key: LINKEDIN_URL
+        sync: false
+      - key: X_URL
+        sync: false

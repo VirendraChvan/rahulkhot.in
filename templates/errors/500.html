@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero hero--compact" aria-labelledby="error-title">
+  <div class="container">
+    <div class="hero__content">
+      <p class="hero__kicker reveal reveal-delay-1">
+        <span>Error 500</span>
+        <span class="kicker-separator" aria-hidden="true">/</span>
+        <span>{{ site.domain }}</span>
+      </p>
+
+      <h1 id="error-title" class="hero__name hero__name--subpage reveal reveal-delay-2">
+        Something went wrong
+      </h1>
+
+      <p class="hero__description reveal reveal-delay-3">
+        The server encountered an unexpected error while rendering this page. Please try returning to the main page shortly.
+      </p>
+
+      <div class="contact-actions reveal reveal-delay-4">
+        <a class="contact-link" href="/">
+          <span class="contact-link__label">Return home</span>
+          <span class="contact-link__value">{{ site.domain }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

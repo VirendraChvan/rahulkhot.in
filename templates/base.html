@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% include "partials/head_meta.html" %}
+    <link rel="stylesheet" href="/static/css/tokens.css?v={{ site.asset_version }}" />
+    <link rel="stylesheet" href="/static/css/base.css?v={{ site.asset_version }}" />
+    <link rel="stylesheet" href="/static/css/coming_soon.css?v={{ site.asset_version }}" />
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-shell">
+      {% include "partials/header.html" %}
+
+      <main id="main-content" class="site-main" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+
+      {% include "partials/footer.html" %}
+    </div>
+
+    <script src="/static/js/main.js?v={{ site.asset_version }}" defer></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

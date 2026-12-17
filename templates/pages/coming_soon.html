@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" aria-labelledby="identity-title">
+  <div class="container">
+    <div class="hero__content">
+      <p class="hero__kicker reveal reveal-delay-1">
+        <span>Personal Website</span>
+        <span class="kicker-separator" aria-hidden="true">/</span>
+        <span>{{ site.domain }}</span>
+      </p>
+
+      <h1 id="identity-title" class="hero__name reveal reveal-delay-2">
+        {{ site.name }}
+      </h1>
+
+      <h2 class="hero__headline reveal reveal-delay-2">
+        {{ page.headline }}
+      </h2>
+
+      <p class="hero__description reveal reveal-delay-3">
+        {{ page.description }}
+      </p>
+
+      {% if site.contact_email %}
+      <div class="contact-actions reveal reveal-delay-3">
+        <a class="contact-link" href="mailto:{{ site.contact_email }}">
+          <span class="contact-link__label">{{ site.contact_label }}</span>
+          <span class="contact-link__value">{{ site.contact_email }}</span>
+        </a>
+        <button
+          type="button"
+          class="copy-button"
+          data-copy-email="{{ site.contact_email }}"
+          aria-label="Copy email address {{ site.contact_email }}"
+        >
+          Copy email
+        </button>
+        <span class="copy-feedback" role="status" aria-live="polite"></span>
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="construction-ledger reveal reveal-delay-4" aria-label="Website build status">
+      <div class="construction-rule" aria-hidden="true">
+        <span class="construction-rule__active"></span>
+      </div>
+
+      <dl class="ledger-grid">
+        <div class="ledger-item">
+          <dt class="ledger-item__term">Status</dt>
+          <dd class="ledger-item__value ledger-item__value--status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{{ page.status_label }}</span>
+          </dd>
+        </div>
+
+        <div class="ledger-item">
+          <dt class="ledger-item__term">Domain</dt>
+          <dd class="ledger-item__value ledger-item__value--mono">
+            {{ site.domain }}
+          </dd>
+        </div>
+
+        <div class="ledger-item">
+          {% if site.social_links %}
+          <dt class="ledger-item__term">Links</dt>
+          <dd class="ledger-item__value ledger-item__links">
+            {% for link in site.social_links %}
+            <a
+              class="inline-link"
+              href="{{ link.url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ link.label }}</a>
+            {% endfor %}
+          </dd>
+          {% else %}
+          <dt class="ledger-item__term">Release</dt>
+          <dd class="ledger-item__value">Launching Soon</dd>
+          {% endif %}
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+{% endblock %}
